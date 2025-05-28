@@ -11,8 +11,11 @@ SRC_URI = "file://boot.txt \
 	file://boot.its \
 	"
 
+S = "${WORKDIR}/sources"
+UNPACKDIR = "${S}"
+
 do_compile() {
-	mkimage -f ${WORKDIR}/boot.its u-boot.scr
+	mkimage -f ${UNPACKDIR}/boot.its u-boot.scr
 }
 
 inherit deploy nopackages
@@ -20,7 +23,7 @@ inherit deploy nopackages
 do_deploy() {
 	install -d ${DEPLOYDIR}
 	install -m 0644 u-boot.scr ${DEPLOYDIR}/
-	install -m 0644 "${WORKDIR}/ghrd.core.rbf" ${DEPLOYDIR}
+	install -m 0644 "${UNPACKDIR}/ghrd.core.rbf" ${DEPLOYDIR}
 }
 
 addtask do_deploy after do_compile before do_build
