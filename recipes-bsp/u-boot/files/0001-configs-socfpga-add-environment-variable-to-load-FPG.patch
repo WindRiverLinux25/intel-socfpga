@@ -7,6 +7,8 @@ Subject: [PATCH] configs: socfpga: add environment variable to load FPGA image
 Now, booting from NAND flash is supported. So, add a environment
 variable to load FPGA image from NAND flash.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  include/configs/socfpga_soc64_common.h | 11 ++++++++++-

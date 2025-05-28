@@ -13,6 +13,8 @@ and vendor doesn't implement this interface to power off system.
 So, only make a workaround so that straxi10 board is able to run
 command "poweroff" smoothly in linux.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  arch/arm/mach-socfpga/psci.c | 12 ++++++++++++

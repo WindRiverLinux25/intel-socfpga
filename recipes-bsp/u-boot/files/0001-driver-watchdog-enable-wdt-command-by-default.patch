@@ -6,6 +6,8 @@ Subject: [PATCH] driver: watchdog: enable wdt command by default
 In latest u-boot code, watchdog feature is implemented, so enable
 wdt command by default.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  configs/socfpga_agilex_defconfig    | 1 +

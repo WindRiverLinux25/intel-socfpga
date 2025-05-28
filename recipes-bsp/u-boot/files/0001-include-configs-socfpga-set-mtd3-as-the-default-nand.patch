@@ -12,6 +12,8 @@ mtd0 and mtd1, and nand flash has partition mtd2 and mtd3. In order to
 mount nand rootfs properly during booting from nand flash, it needs to
 set ubi.mtd=3 correctly in bootargs.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  include/configs/socfpga_soc64_common.h | 2 +-

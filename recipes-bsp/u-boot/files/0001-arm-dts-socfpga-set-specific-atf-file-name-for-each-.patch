@@ -9,6 +9,8 @@ time, it needs multiple atf images for each platform. So, set
 specific atf file name to use the corresponding atf image for
 each platform.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  arch/arm/dts/socfpga_soc64_fit-u-boot.dtsi | 10 ++++++++++

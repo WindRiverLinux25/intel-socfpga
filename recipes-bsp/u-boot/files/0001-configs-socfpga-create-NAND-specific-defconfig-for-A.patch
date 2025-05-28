@@ -12,6 +12,8 @@ devices that doesn't exist on board, and then failed because of timeout.
 It doesn't make sence about the above usage scenario, so create a NAND
 specific defconfig to avoid detecting timeout and saving boot time.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  configs/socfpga_agilex_nand_defconfig | 106 ++++++++++++++++++++++++++

@@ -12,6 +12,8 @@ it changes the watchdog timeour value to 10s. It is too short and
 causes board resets when booting up the second kernel. So, restore
 the default timeout value to 30s.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  drivers/watchdog/Kconfig | 2 +-

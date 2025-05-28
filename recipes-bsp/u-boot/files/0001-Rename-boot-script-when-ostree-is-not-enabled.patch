@@ -7,6 +7,8 @@ ostree use boot.scr as boot script, when ostree is not enabled, use
 u-boot.scr as boot script to make behavior of run fatscript aligned no
 matter ostree is enable or not.
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Changqing Li <changqing.li@windriver.com>
 ---
  configs/socfpga_stratix10_mmc_defconfig | 2 +-
