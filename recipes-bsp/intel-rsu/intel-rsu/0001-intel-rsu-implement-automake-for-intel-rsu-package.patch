@@ -5,6 +5,8 @@ Subject: [PATCH] intel-rsu: implement automake for intel-rsu package
 
 RallyID: US118017
 
+Upstream-Status: Inappropriate [WRLinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  AUTHORS             |  3 +++
