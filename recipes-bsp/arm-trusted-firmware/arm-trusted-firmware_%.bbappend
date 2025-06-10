@@ -2,6 +2,8 @@ COMPATIBLE_MACHINE:intel-socfpga-64 = "intel-socfpga-64"
 ATFPLAT:intel-socfpga-64 = "stratix10 agilex"
 EXTRA_OEMAKE:intel-socfpga-64 = ""
 
+SRCREV:intel-socfpga-64 = "58e71a6f67a332c9e3cecf7fdaab80fbc3d40238"
+
 do_compile:intel-socfpga-64() {
 	for platform in ${ATFPLAT}; do
 		makevars="CROSS_COMPILE="${TARGET_PREFIX}" PLAT="$platform" DEPRECATED=1"
