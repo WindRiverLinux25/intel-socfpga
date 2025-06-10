@@ -12,7 +12,7 @@ S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/altera-fpga/intel-rsu.git;protocol=http;branch=master \
 	file://0001-intel-rsu-implement-automake-for-intel-rsu-package.patch"
-SRCREV = "541f35dc126d2422a1ac19194866e15ef496c744"
+SRCREV = "f6e0f1e15e8e77c0c1150e2df34a13d9a5bd9771"
 
 inherit autotools
 
