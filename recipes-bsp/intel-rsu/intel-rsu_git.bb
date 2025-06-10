@@ -1,5 +1,5 @@
 SUMMARY = "Intel Remote System Update Tool"
-HOMEPAGE = "https://github.com/altera-opensource/intel-rsu"
+HOMEPAGE = "https://github.com/altera-fpga/intel-rsu"
 SECTION = "intel-rsu"
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://etc/qspi.rc;md5=4bc6d60efb3e09b02fee0d2ff2a52152"
@@ -10,7 +10,7 @@ PV = "1.0.0"
 
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/altera-opensource/intel-rsu.git;protocol=http;branch=master \
+SRC_URI = "git://github.com/altera-fpga/intel-rsu.git;protocol=http;branch=master \
 	file://0001-intel-rsu-implement-automake-for-intel-rsu-package.patch"
 SRCREV = "541f35dc126d2422a1ac19194866e15ef496c744"
 

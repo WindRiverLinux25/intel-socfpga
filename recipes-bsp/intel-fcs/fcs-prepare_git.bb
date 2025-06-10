@@ -1,6 +1,6 @@
 DESCRIPTION = "FCS certificate generator is a userspace application for creating the \
                unsigned certificates for VAB image validation, VAB Counter Set, and VAB Key Cancellation."
-HOMEPAGE = "https://github.com/altera-opensource/fcs_apps.git"
+HOMEPAGE = "https://github.com/altera-fpga/fcs_apps.git"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
@@ -13,7 +13,7 @@ PV = "0.1+git${SRCPV}"
 S = "${WORKDIR}/git"
 
 BRANCH = "fcs_prepare"
-SRC_URI = "git://github.com/altera-opensource/fcs_apps.git;protocol=http;branch=${BRANCH} \
+SRC_URI = "git://github.com/altera-fpga/fcs_apps.git;protocol=http;branch=${BRANCH} \
 	   file://0001-fcs_prepare-building-in-Yocto-environment.patch \
 	   file://0002-fcs_prepare-Use-dynamic-linking.patch \
 "
