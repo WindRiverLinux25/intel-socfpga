@@ -24,7 +24,7 @@ intel_socfpga_wic() {
 		cp ${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.wic ${IMGDEPLOYDIR}/${WIC_FULL_NAME}.wic
 
 		for file_name in u-boot.img u-boot-dtb.img u-boot.itb; do
-			wic cp ${file_name} ${IMGDEPLOYDIR}/${WIC_FULL_NAME}.wic:1/
+			wic cp --vars "${STAGING_DIR}/${MACHINE}/imgdata/" --image-name "${IMAGE_BASENAME}" ${file_name} ${IMGDEPLOYDIR}/${WIC_FULL_NAME}.wic:1/
 		done
 
 		cd "${IMGDEPLOYDIR}"
