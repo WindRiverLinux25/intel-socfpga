@@ -24,7 +24,7 @@ when using the Wind River setup.sh wrapper.
 
 License
 -------
-Copyright (C) 2021 Wind River Systems, Inc.
+Copyright (C) 2025 Wind River Systems, Inc.
 
 Source code included in the tree for individual recipes is under the LICENSE
 stated in the associated recipe (.bb file) unless otherwise stated.
@@ -73,8 +73,8 @@ To get a list of patches applied to the kernel specific to this BSP,
 along with patch descriptions, use git to see what changed on the default
 kernel (git whatchanged <kernel_type>..<bsp_name>). For example:
 
-  # cd tmp-glibc/work-shared/<bsp_name>/kernel-source
-  # git whatchanged v6.6/standard/base..v6.6/standard/intel-sdk-6.6/intel-socfpga
+  # cd tmp/work-shared/<bsp_name>/kernel-source
+  # git whatchanged v6.12/standard/base..v6.12/standard/intel-socfpga
 
 
 4. Boot Instructions
@@ -161,7 +161,7 @@ Build the gzipped initramfs image with below command.
 
 	# bitbake wrlinux-image-initramfs
 
-The initramfs image is generated in <project-path>/build/tmp-glibc/deploy/images/intel-socfpga-64.
+The initramfs image is generated in <project-path>/build/tmp/deploy/images/intel-socfpga-64.
 
 4.3.2 Deployment
 ----------------
@@ -231,13 +231,13 @@ https://docs.yoctoproject.org/singleindex.html#creating-partitioned-images-using
 
 This BSP supports SD card disk images.
 After building the project, you will have a WIC image under the directory
-tmp-glibc/deploy/images/<bsp name>/, for example:
+tmp/deploy/images/<bsp name>/, for example:
 
 For Stratix10 platform
-tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-stratix10-socdk-mmc.wic
+tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-stratix10-socdk-mmc.wic
 
 For Agilex platform
-tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-mmc.wic
+tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-mmc.wic
 
 You can then write the output image to an SD card.
 
@@ -369,10 +369,10 @@ Note: For Agilex platform, set HPS_ENABLE_SGMII as 0 in below 2 files, because t
 
 u-boot files for the 2 platforms(Stratix10&Agilex) are also built when building intel-socfpga BSP project, they will be in below directories.
 For Stratix10 platform
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_stratix10_mmc_defconfig
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_stratix10_mmc_defconfig
 For Agilex platform
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_agilex_mmc_defconfig
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_agilex_mmc_defconfig
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig
 
 9.5 Add FSBL to the SOF file
 ----------------------------
@@ -384,13 +384,13 @@ and we need to add the FSBL to them with the following commands:
 For Stratix10 platform
 # for version in {0..3}
   do
-	quartus_pfg -c -o hps_path=<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_stratix10_mmc_defconfig/u-boot-spl-dtb.hex \
+	quartus_pfg -c -o hps_path=<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_stratix10_mmc_defconfig/u-boot-spl-dtb.hex \
 	hardware_designs/s10_soc_devkit_ghrd/output_files/ghrd_1sx280lu2f50e2vg.sof sof_files/ghrd_hps.$version.sof
   done
 For Agilex platform
 # for version in {0..3}
   do
-	quartus_pfg -c -o hps_path=<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_agilex_mmc_defconfig/u-boot-spl-dtb.hex \
+	quartus_pfg -c -o hps_path=<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_agilex_mmc_defconfig/u-boot-spl-dtb.hex \
 	hardware_designs/s10_soc_devkit_ghrd/output_files/ghrd_agfb014r24b2e2v.sof sof_files/ghrd_hps.$version.sof
   done
 
@@ -480,12 +480,12 @@ The following files will be created:
 9.8 Building ZLIB
 -----------------
 The ZLIB is required by LIBRSU and it is also built when building intel-socfpga BSP project.
-It will be in directory <project dir>/build/tmp-glibc/work/cortexa53-wrs-linux/zlib 
+It will be in directory <project dir>/build/tmp/work/cortexa53-wrs-linux/zlib
 
 9.9 Building LIBRSU and RSU Client
 ----------------------------------
 The LIBRSU and the example client application are also built when building intel-socfpga BSP project.
-They will be in directory <project dir>/build/tmp-glibc/work/cortexa53-wrs-linux/intel-rsu
+They will be in directory <project dir>/build/tmp/work/cortexa53-wrs-linux/intel-rsu
 
 9.10 Building the SD Card Image
 -------------------------------
@@ -493,9 +493,9 @@ The bitstream containing the FPGA image and the FSBL is stored in flash,
 but the SSBL(u-boot.itb), kernel image, dtb and rootfs will be stored in SD card.
 The SD card images(wic files) are also built when building intel-socfpga BSP project.
 For Stratix10 platform
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-stratix10-socdk-mmc.wic
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-stratix10-socdk-mmc.wic
 For Agilex platform
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-mmc.wic
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-mmc.wic
 
 Note:
 The Remote Update Production Images(ghrd_hps.0/1/2/3.rpd) need to be copied into rootfs manually.
@@ -1302,7 +1302,7 @@ Note: set HPS_ENABLE_SGMII as 0 in below 2 files, because the sgmii feature need
 --------------------
 
 NAND flash u-boot for Agilex is also built when building intel-socfpga BSP project, it will be in directory
-<project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig
+<project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig
 
 
 16.4 Building FPGA Image
@@ -1312,7 +1312,7 @@ Run below commands step by step
 
 	# mkdir fpga_image
 	# cd fpga_image
-	# cp <project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig/u-boot-spl-dtb.hex ./
+	# cp <project dir>/build/tmp/deploy/images/intel-socfpga-64/socfpga_agilex_nand_defconfig/u-boot-spl-dtb.hex ./
 	# cp <hardware design dir>/s10_soc_devkit_ghrd/output_files/ghrd_agfb014r24b2e2v.sof ./
 	# <path-to-quartus>/intelFPGA_pro/21.3/nios2eds/nios2_command_shell.sh
 	# quartus_pfg -c ghrd_agfb014r24b2e2v.sof flash_image_nand.jic -o device=MT25QU02G -o flash_loader=AGFB014R24B -o hps_path=u-boot-spl-dtb.hex -o mode=ASX4
@@ -1337,7 +1337,7 @@ The FPGA configuration file(ghrd_nand.core.rbf) is generated.
 Run below commands step by step
 
 	# mkdir nand-rootfs
-	# cp <project dir>/build/tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.tar.bz2 ./
+	# cp <project dir>/build/tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.tar.bz2 ./
 	# tar jxvf wrlinux-image-std-intel-socfpga-64.tar.bz2
 	# rm wrlinux-image-std-intel-socfpga-64.tar.bz2
 	# cd ..
@@ -1434,9 +1434,9 @@ Run the debugger script with below command, using the connection parameters repo
 	# cd fpga_image
 	# mkdir u-boot-socfpga
 	# mkdir u-boot-socfpga/spl
-	# cp <project dir>build/tmp-glibc/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/u-boot.itb ./u-boot-socfpga
-	# cp <project dir>build/tmp-glibc/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/spl/u-boot-spl ./u-boot-socfpga/spl
-	# cp <project dir>build/tmp-glibc/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/spl/u-boot-spl-dtb.bin ./u-boot-socfpga/spl
+	# cp <project dir>build/tmp/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/u-boot.itb ./u-boot-socfpga
+	# cp <project dir>build/tmp/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/spl/u-boot-spl ./u-boot-socfpga/spl
+	# cp <project dir>build/tmp/work/intel_socfpga_64-wrs-linux/u-boot-socfpga/1_v2022.10+gitAUTOINC+61ae22e548-r0/build/socfpga_agilex_nand_defconfig/spl/u-boot-spl-dtb.bin ./u-boot-socfpga/spl
 	# <path-to-developmentstudio>/arm/developmentstudio-2021.1/bin/armdbg  \
 	  --cdb-entry="Intel SoC FPGA::Agilex SoC::Bare Metal Debug::Bare Metal Debug::Cortex-A53x4 SMP::Intel FPGA Download Cable"  \
 	  --cdb-entry-param="rvi_address=Agilex SI/SoC Dev Kit on localhost [1-1]:Agilex SI/SoC Dev Kit 1-1"  \
@@ -1528,13 +1528,13 @@ Build image directly by running:
 
 After that, you will find fcs wic image in below path, write it to mmc card directly with "dd" command.
 
-	tmp-glibc/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-vab-mmc.wic
+	tmp/deploy/images/intel-socfpga-64/wrlinux-image-std-intel-socfpga-64.rootfs-agilex-socdk-vab-mmc.wic
 
 You can also use you own keys to sign images through "FCS_KEY_DIR" in conf/local.conf,
 it specifies where the key files are stored. If "FCS_KEY_DIR" is not specified, you will find the default key
 in:
 
-tmp-glibc/fcs_keydir/
+tmp/fcs_keydir/
 ├── root0.pem
 ├── root0_public.pem
 ├── root0.qky
@@ -1559,7 +1559,7 @@ Then run:
 
 Once it is done, you will get four fpga images in:
 
-tmp-glibc/deploy/images/intel-socfpga-64/agilex_soc_devkit_ghrd/
+tmp/deploy/images/intel-socfpga-64/agilex_soc_devkit_ghrd/
 ├── ghrd_agfb014r24b2e2v.sof
 ├── signed_bitstream_core.rbf
 ├── signed_bitstream_hps.rbf
