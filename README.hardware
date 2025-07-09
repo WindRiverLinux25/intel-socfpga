@@ -94,13 +94,17 @@ The following features are not supported and not validated:
 
    # fdt set /soc/usb@ffb00000 maximum-speed full-speed
 
+4) When PCIe is enabled in both firmware and the device tree (dts), but no PCIe card
+   is inserted in the slot, the kernel may hang. This is caused by GHRD firmware,
+   use GHRD v2020.11 can avoid this issue.
+
 4. BSP Notes
 ============
 
 4.1 Stratix 10 SOCFPGA
 ======================
 
-4.1.1 Validated Board Info(bootloader v2024.01)
+4.1.1 Validated Board Info(bootloader v2025.01)
 -----------------------------------------------
 
 This BSP is only validated in the following environment. If you use this
